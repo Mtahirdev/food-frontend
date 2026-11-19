@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  /* Ketchup: primary (deep crimson), CTA buttons, logo, active nav */
+  --color-ketchup-50: #fdf3f2;
+  --color-ketchup-100: #fbe4e2;
+  --color-ketchup-200: #f6c6c2;
+  --color-ketchup-300: #ee9d96;
+  --color-ketchup-400: #e06a60;
+  --color-ketchup-500: #c8281f; /* main */
+  --color-ketchup-600: #a81f18; /* hover / pressed */
+  --color-ketchup-700: #871a15;
+  --color-ketchup-800: #6a1613;
+  --color-ketchup-900: #4a100e;
+
+  /* Mustard: secondary (antique gold), badges, deals, ratings */
+  --color-mustard-50: #fdf9ec;
+  --color-mustard-100: #faf0cc;
+  --color-mustard-200: #f4e099;
+  --color-mustard-300: #eecb62;
+  --color-mustard-400: #e8b23a; /* main */
+  --color-mustard-500: #cf961f; /* hover */
+  --color-mustard-600: #a97618;
+  --color-mustard-700: #825a16;
+
+  /* Lettuce: success (forest green), fresh/veg tags, confirmations */
+  --color-lettuce-400: #4f9f6f;
+  --color-lettuce-500: #3a8a5a; /* main */
+  --color-lettuce-600: #2f7d4f; /* text / icons */
+
+  /* Bun: background (soft ivory) */
+  --color-bun-100: #faf6ef; /* page background */
+  --color-bun-200: #efe6d8; /* dividers, inputs */
+  --color-bun-500: #b89868; /* decorative accents */
+
+  /* Patty: text and structure (warm charcoal) */
+  --color-patty-700: #2e2622; /* body text */
+  --color-patty-800: #1f1a17; /* headings, borders */
+  --color-patty-900: #14100e; /* footer, dark sections */
+}
