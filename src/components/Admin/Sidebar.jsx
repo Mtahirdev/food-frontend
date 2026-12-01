@@ -39,7 +39,7 @@ const LINKS = [
  * Layout example: <div className="lg:flex"> <Sidebar /> <main className="min-w-0 flex-1">...</main> </div>
  * Stacking: top bar z-30, backdrop z-40, drawer z-50.
  */
-const Sidebar = ({ basePath = "/admin" }) => {
+const Sidebar = () => {
   const [open, setOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(
     typeof window !== "undefined" && window.matchMedia(DESKTOP_QUERY).matches,

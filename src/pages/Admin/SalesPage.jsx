@@ -1,4 +1,3 @@
-import React from "react";
 import Sales from "../../components/Admin/Sales";
 import Sidebar from "../../components/Admin/Sidebar";
 

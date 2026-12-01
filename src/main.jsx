@@ -1,4 +1,3 @@
-import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.jsx";
@@ -10,8 +9,6 @@ import Menupage from "./pages/Menupage.jsx";
 import Dealspage from "./pages/Dealspage.jsx";
 import Contactpage from "./pages/Contactpage.jsx";
 import Cartpage from "./pages/Cartpage.jsx";
-import { Provider } from "react-redux";
-import store from "./store/index.js";
 import MenuPage from "./pages/Second/MenuPage.jsx";
 import SecondCart from "./pages/Second/SecondCart.jsx";
 import AdminPage from "./pages/Admin/AdminPage.jsx";
@@ -20,6 +17,8 @@ import TableManagment from "./pages/Admin/TableManagment.jsx";
 import OrderPage from "./pages/Admin/OrderPage.jsx";
 import StaffPage from "./pages/Admin/StaffPage.jsx";
 import SalesPage from "./pages/Admin/SalesPage.jsx";
+import { Provider } from "react-redux";
+import store from "./store/index.js";
 
 const route = createBrowserRouter([
   {
@@ -47,6 +46,6 @@ const route = createBrowserRouter([
 ]);
 createRoot(document.getElementById("root")).render(
   <Provider store={store}>
-    <RouterProvider router={route}>{/* <App /> */}</RouterProvider>
+    <RouterProvider router={route}></RouterProvider>
   </Provider>,
 );

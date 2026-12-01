@@ -1,11 +1,9 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   FiTrendingUp,
-  FiTrendingDown,
   FiShoppingBag,
   FiDollarSign,
   FiCreditCard,
-  FiUsers,
   FiCalendar,
   FiArrowUpRight,
   FiArrowDownRight,
@@ -277,7 +275,7 @@ const Sales = () => {
           </div>
         </div>
 
-        <div className="w-full h-[280px] sm:h-[350px]">
+        <div className="w-full h-70 sm:h-87.5">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart
               data={chartData}
@@ -390,7 +388,7 @@ const Sales = () => {
             </div>
           </div>
 
-          <div className="w-full h-[240px]">
+          <div className="w-full h-60">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={filteredData}
@@ -445,7 +443,7 @@ const Sales = () => {
             Order payment distribution
           </p>
 
-          <div className="h-[250px] relative">
+          <div className="h-62.5 relative">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
@@ -498,7 +496,7 @@ const Sales = () => {
           </p>
         </div>
 
-        <div className="w-full h-[300px]">
+        <div className="w-full h-75">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={topProducts}
@@ -623,7 +621,7 @@ const StatCard = ({ title, value, icon, growth, positive }) => {
         </div>
       </div>
 
-      <h2 className="text-xl sm:text-2xl font-bold mt-4 break-words">
+      <h2 className="text-xl sm:text-2xl font-bold mt-4 wrap-break-word">
         {value}
       </h2>
 
