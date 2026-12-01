@@ -8,6 +8,9 @@ import {
   FiPhone,
 } from "react-icons/fi";
 import { FaMoneyBillWave } from "react-icons/fa";
+import { onPlaceOrder } from "../server/server.js";
+import { useSearchParams } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 const CURRENCY = "Rs.";
 const CONTACT_PHONE = "+92 300 0000000"; // shown in the "order placed" popup, change to your number
@@ -133,7 +136,6 @@ const Checkout = ({
   open,
   onClose,
   total = 0,
-  onPlaceOrder,
   contactPhone = CONTACT_PHONE,
 }) => {
   const dialogRef = useRef(null);
@@ -263,6 +265,8 @@ const Checkout = ({
     setErrors((er) => ({ ...er, city: "", area: "" }));
   };
 
+  let { fetchcartarr } = useSelector((state) => state.cartstore);
+
   const handlePlaceOrder = async () => {
     const er = {};
     if (!city) er.city = "Select your city.";
@@ -278,6 +282,7 @@ const Checkout = ({
         area,
         coords,
         paymentMethod: payment,
+        fetchcartarr,
       });
       setOrderId(result?.orderId ?? null);
       setPlaced(true);

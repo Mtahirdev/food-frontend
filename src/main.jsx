@@ -12,9 +12,16 @@ import Contactpage from "./pages/Contactpage.jsx";
 import Cartpage from "./pages/Cartpage.jsx";
 import { Provider } from "react-redux";
 import store from "./store/index.js";
+import MenuPage from "./pages/Second/MenuPage.jsx";
+import SecondCart from "./pages/Second/SecondCart.jsx";
+import AdminPage from "./pages/Admin/AdminPage.jsx";
+import AdminMenu from "./pages/Admin/AdminMenu.jsx";
+import TableManagment from "./pages/Admin/TableManagment.jsx";
+import OrderPage from "./pages/Admin/OrderPage.jsx";
+import StaffPage from "./pages/Admin/StaffPage.jsx";
+import SalesPage from "./pages/Admin/SalesPage.jsx";
 
 const route = createBrowserRouter([
-  // Pages inside the shared layout (Navbar + Footer come from App)
   {
     path: "/",
     element: <App />,
@@ -24,10 +31,17 @@ const route = createBrowserRouter([
       { path: "deals", element: <Dealspage /> },
       { path: "contact", element: <Contactpage /> },
       { path: "cart", element: <Cartpage /> },
+      { path: "menu/:id", element: <MenuPage /> },
+      { path: "menu/:id/cart", element: <SecondCart /> },
+      { path: "admin", element: <AdminPage /> },
+      { path: "admin/menu", element: <AdminMenu /> },
+      { path: "admin/table", element: <TableManagment /> },
+      { path: "admin/orders", element: <OrderPage /> },
+      { path: "admin/staff", element: <StaffPage /> },
+      { path: "admin/sales", element: <SalesPage /> },
     ],
   },
 
-  // Full-screen pages with their own layout (split image + form), no Navbar or Footer
   { path: "/login", element: <Loginpage /> },
   { path: "/signup", element: <Signuppage /> },
 ]);

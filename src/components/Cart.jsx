@@ -22,6 +22,8 @@ import {
   FetchCartItem,
   FetchCartLocalStroage,
 } from "../store/feature/Cartsetup.js";
+import { useParams } from "react-router-dom";
+import OrderPlaced from "./Second/OrderPlaced.jsx";
 
 const CURRENCY = "Rs.";
 const DELIVERY_FEE = 150;
@@ -96,6 +98,7 @@ const Cart = ({
   onChange,
   onCheckout,
   contactPhone,
+  onhotel = false,
 }) => {
   const [items, setItems] = useState(initialItems);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
@@ -137,7 +140,13 @@ const Cart = ({
   const total = subtotal + delivery;
   const progress = Math.min(100, (subtotal / FREE_DELIVERY_FROM) * 100);
 
-  const handleCheckout = () => setCheckoutOpen(true);
+  const handleCheckout = () => {
+    if (!onhotel) {
+      setCheckoutOpen(true);
+    } else {
+      setOrderPlaced(true);
+    }
+  };
 
   const handlePlaceOrder = async (details) => {
     const result = await onCheckout?.({
@@ -159,12 +168,16 @@ const Cart = ({
     }
   };
 
+  let { id } = useParams();
+
   const stepBtn =
     "flex h-9 w-9 items-center justify-center text-patty-800 transition hover:bg-bun-200 focus-visible:outline-2 focus-visible:outline-ketchup-500 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent";
 
-  if (items.length === 0) {
+  if (orderPlaced) return <OrderPlaced open={true}></OrderPlaced>;
+
+  if (cartarr.length === 0) {
     return (
-      <main className="bg-bun-100 py-16 sm:py-24">
+      <main className="bg-bun-100 py-16 sm:py-24 h-screen ">
         <div className="mx-auto flex max-w-md flex-col items-center px-4 text-center">
           <span className="flex h-24 w-24 items-center justify-center rounded-full bg-bun-200 text-4xl text-bun-500">
             <FiShoppingCart aria-hidden="true" />
@@ -176,7 +189,7 @@ const Cart = ({
             Add something tasty from the menu and it will show up here.
           </p>
           <a
-            href="/menu"
+            href={onhotel ? `/menu/${id}` : "/menu"}
             className="mt-6 rounded-xl bg-ketchup-600 px-8 py-3 font-semibold text-white transition hover:bg-ketchup-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ketchup-500"
           >
             Browse the menu
@@ -187,7 +200,7 @@ const Cart = ({
   }
 
   return (
-    <main className="bg-bun-100 py-10 sm:py-14">
+    <main className="bg-bun-100 scrollbar-none py-10 sm-py-16 h-screen overflow-scroll">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <header className="mb-8 flex items-end justify-between gap-4">
           <h1 className="text-3xl font-bold text-patty-800 sm:text-4xl">
@@ -305,23 +318,24 @@ const Cart = ({
             >
               Order summary
             </h2>
-
-            <div className="mt-4 rounded-xl bg-mustard-50 p-3">
-              <p className="text-sm text-patty-800">
-                {freeDelivery
-                  ? "You get free delivery on this order."
-                  : `Add ${formatPrice(FREE_DELIVERY_FROM - subtotal)} more for free delivery.`}
-              </p>
-              <div
-                aria-hidden="true"
-                className="mt-2 h-2 overflow-hidden rounded-full bg-mustard-100"
-              >
+            {!onhotel && (
+              <div className="mt-4 rounded-xl bg-mustard-50 p-3">
+                <p className="text-sm text-patty-800">
+                  {freeDelivery
+                    ? "You get free delivery on this order."
+                    : `Add ${formatPrice(FREE_DELIVERY_FROM - subtotal)} more for free delivery.`}
+                </p>
                 <div
-                  className="h-full rounded-full bg-lettuce-500 transition-all"
-                  style={{ width: `${progress}%` }}
-                />
+                  aria-hidden="true"
+                  className="mt-2 h-2 overflow-hidden rounded-full bg-mustard-100"
+                >
+                  <div
+                    className="h-full rounded-full bg-lettuce-500 transition-all"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
               </div>
-            </div>
+            )}
 
             <dl className="mt-5 space-y-3 text-patty-700" aria-live="polite">
               <div className="flex justify-between">
@@ -330,12 +344,22 @@ const Cart = ({
                   {formatPrice(subtotal)}
                 </dd>
               </div>
+              {!onhotel && (
+                <div className="flex justify-between">
+                  <dt>Delivery</dt>
+                  <dd
+                    className={`font-medium ${delivery === 0 ? "text-lettuce-600" : "text-patty-800"}`}
+                  >
+                    {delivery === 0 ? "Free" : formatPrice(delivery)}
+                  </dd>
+                </div>
+              )}
               <div className="flex justify-between">
-                <dt>Delivery</dt>
+                <dt>Time</dt>
                 <dd
                   className={`font-medium ${delivery === 0 ? "text-lettuce-600" : "text-patty-800"}`}
                 >
-                  {delivery === 0 ? "Free" : formatPrice(delivery)}
+                  35min
                 </dd>
               </div>
               <div className="flex justify-between border-t border-bun-200 pt-3 text-lg">
@@ -353,15 +377,16 @@ const Cart = ({
               className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-ketchup-600 py-3.5 font-semibold text-white transition hover:bg-ketchup-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ketchup-500"
             >
               <FiLock aria-hidden="true" />
-              Proceed to checkout
+              {onhotel ? "Place Order" : "Proceed to checkout"}
             </button>
-
-            <a
-              href="/menu"
-              className="mt-4 block text-center text-sm font-semibold text-ketchup-600 hover:text-ketchup-700 hover:underline"
-            >
-              Continue shopping
-            </a>
+            {!onhotel && (
+              <a
+                href="/menu"
+                className="mt-4 block text-center text-sm font-semibold text-ketchup-600 hover:text-ketchup-700 hover:underline"
+              >
+                Continue shopping
+              </a>
+            )}
           </aside>
         </div>
       </div>
