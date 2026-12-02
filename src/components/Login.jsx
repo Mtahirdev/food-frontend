@@ -91,7 +91,7 @@ let Login = ({ onSubmit }) => {
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-patty-700">
+      {/* <p className="mt-6 text-center text-sm text-patty-700">
         New here?{" "}
         <a
           href="/signup"
@@ -99,7 +99,7 @@ let Login = ({ onSubmit }) => {
         >
           Create an account
         </a>
-      </p>
+      </p> */}
     </AuthLayout>
   );
 };

@@ -380,6 +380,61 @@ let products = [
     image: "/images/products/gulab-jamun.webp",
     popular: false,
   },
+  // deals
+  {
+    id: "41",
+    category: "deal",
+    name: "Family Feast",
+    serves: "Serves 4",
+    tag: "Best value",
+    featured: true,
+    items: [
+      "2 Double Smash Burgers",
+      "1 Large Pizza",
+      "1 Large Fries",
+      "4 Soft Drinks",
+    ],
+    price: 3990,
+    oldPrice: 4890,
+  },
+  {
+    id: "42",
+    category: "deal",
+    name: "Burger Combo",
+    serves: "Serves 1",
+    tag: null,
+    items: [
+      "1 Crispy Chicken Burger",
+      "1 Classic Salted Fries",
+      "1 Soft Drink",
+    ],
+    price: 1290,
+    oldPrice: 1570,
+  },
+  {
+    id: "43",
+    category: "deal",
+    name: "Pizza Night",
+    serves: "Serves 2",
+    tag: null,
+    items: [
+      "1 Medium Pizza of your choice",
+      "1 Classic Salted Fries",
+      "2 Soft Drinks",
+    ],
+    price: 1990,
+    oldPrice: 2390,
+  },
+  {
+    id: "44",
+    category: "deal",
+    name: "Snack Box",
+    serves: "Serves 2",
+    tag: null,
+    items: ["1 Loaded Cheese Fries", "1 Peri Peri Fries", "2 Soft Drinks"],
+    price: 990,
+    oldPrice: 1230,
+  },
 ];
 
 products.forEach((ele) => (ele.image = null));

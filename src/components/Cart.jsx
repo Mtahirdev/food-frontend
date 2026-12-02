@@ -18,16 +18,18 @@ import Checkout from "./Checkout";
 import { useDispatch, useSelector } from "react-redux";
 import {
   Clearcart,
+  decrement,
   DeleteCartItem,
   FetchCartItem,
   FetchCartLocalStroage,
+  increment,
 } from "../store/feature/Cartsetup.js";
 import { useParams } from "react-router-dom";
 import OrderPlaced from "./Second/OrderPlaced.jsx";
 
 const CURRENCY = "Rs.";
 const DELIVERY_FEE = 150;
-const FREE_DELIVERY_FROM = 3000;
+const FREE_DELIVERY_FROM = 5000;
 const MAX_QTY = 20;
 
 const CATEGORY_ICONS = {
@@ -133,12 +135,19 @@ const Cart = ({
 
   const removeItem = (id) => commit(items.filter((i) => i.id !== id));
 
-  const count = items.reduce((sum, i) => sum + i.qty, 0);
-  const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+  let totala = fetchcartarr.reduce((ele, i) => {
+    return (ele.price * ele.qyt, 0);
+  });
+
+  const count = fetchcartarr.reduce((sum, i) => sum + i.qyt, 0);
+  const subtotal = fetchcartarr.reduce((sum, i) => sum + i.price * i.qyt, 0);
   const freeDelivery = subtotal >= FREE_DELIVERY_FROM;
   const delivery = items.length === 0 || freeDelivery ? 0 : DELIVERY_FEE;
   const total = subtotal + delivery;
   const progress = Math.min(100, (subtotal / FREE_DELIVERY_FROM) * 100);
+  console.log("count", count);
+  console.log("subtotal", subtotal);
+  console.log("total", total);
 
   const handleCheckout = () => {
     if (!onhotel) {
@@ -259,7 +268,7 @@ const Cart = ({
                         </p>
                       </div>
                       <p className="shrink-0 font-bold text-patty-800">
-                        {formatPrice(item.price * item.qty)}
+                        {formatPrice(item.price * item.qyt)}
                       </p>
                     </div>
 
@@ -267,7 +276,7 @@ const Cart = ({
                       <div className="inline-flex items-center overflow-hidden rounded-xl border border-bun-200">
                         <button
                           type="button"
-                          onClick={() => changeQty(item.id, -1)}
+                          onClick={() => dispatch(decrement(item.id))}
                           disabled={item.qty <= 1}
                           aria-label={`Decrease quantity of ${item.name}`}
                           className={stepBtn}
@@ -278,11 +287,11 @@ const Cart = ({
                           className="w-9 text-center font-semibold text-patty-800"
                           aria-label={`Quantity ${item.qty}`}
                         >
-                          {item.qty}
+                          {item.qyt}
                         </span>
                         <button
                           type="button"
-                          onClick={() => changeQty(item.id, 1)}
+                          onClick={() => dispatch(increment(item.id))}
                           disabled={item.qty >= MAX_QTY}
                           aria-label={`Increase quantity of ${item.name}`}
                           className={stepBtn}

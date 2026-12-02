@@ -128,13 +128,13 @@ let Navbar = ({ current = "/", onSearch }) => {
             )}
           </a>
 
-          <a
+          {/* <a
             href="/login"
             className="ml-2 hidden items-center gap-1.5 rounded-full px-3 py-2 font-medium text-patty-800 transition hover:bg-bun-200 hover:text-ketchup-600 md:flex"
           >
             <FiUser aria-hidden="true" />
             Login
-          </a>
+          </a> */}
         </div>
       </div>
 

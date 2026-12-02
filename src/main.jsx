@@ -19,33 +19,41 @@ import StaffPage from "./pages/Admin/StaffPage.jsx";
 import SalesPage from "./pages/Admin/SalesPage.jsx";
 import { Provider } from "react-redux";
 import store from "./store/index.js";
-
+import AdminLayout from "./pages/Admin/AdminLayout.jsx";
 const route = createBrowserRouter([
   {
     path: "/",
     element: <App />,
     children: [
-      { index: true, element: <Homepage /> }, // "/"
+      { index: true, element: <Homepage /> },
       { path: "menu", element: <Menupage /> },
       { path: "deals", element: <Dealspage /> },
       { path: "contact", element: <Contactpage /> },
       { path: "cart", element: <Cartpage /> },
       { path: "menu/:id", element: <MenuPage /> },
       { path: "menu/:id/cart", element: <SecondCart /> },
-      { path: "admin", element: <AdminPage /> },
-      { path: "admin/menu", element: <AdminMenu /> },
-      { path: "admin/table", element: <TableManagment /> },
-      { path: "admin/orders", element: <OrderPage /> },
-      { path: "admin/staff", element: <StaffPage /> },
-      { path: "admin/sales", element: <SalesPage /> },
     ],
   },
-
-  { path: "/login", element: <Loginpage /> },
-  { path: "/signup", element: <Signuppage /> },
+  {
+    path: "/admin",
+    element: <AdminLayout />,
+    children: [
+      { index: true, element: <AdminPage /> },
+      { path: "menu", element: <AdminMenu /> },
+      { path: "table", element: <TableManagment /> },
+      { path: "orders", element: <OrderPage /> },
+      { path: "staff", element: <StaffPage /> },
+      { path: "sales", element: <SalesPage /> },
+    ],
+  },
+  { path: "/admin/login", element: <Loginpage /> },
+  { path: "/resturant/:id", element: <MenuPage /> },
+  { path: "/resturant/:id/cart", element: <SecondCart /> },
 ]);
 createRoot(document.getElementById("root")).render(
   <Provider store={store}>
     <RouterProvider router={route}></RouterProvider>
   </Provider>,
 );
+
+// ncaught Error: useSubmit must be used within a data router.  See https://reactrouter.com/en/main/routers/picking-a-router.

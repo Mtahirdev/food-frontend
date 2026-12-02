@@ -24,6 +24,9 @@ let cartslice = createSlice({
       let arr = products.filter((ele, index) => {
         return state.cartarr.includes(ele.id);
       });
+      arr = arr.map((ele) => {
+        return { ...ele, qyt: 1 };
+      });
       console.log(arr);
       state.fetchcartarr = arr;
     },
@@ -44,6 +47,9 @@ let cartslice = createSlice({
         let arr = products.filter((ele, index) => {
           return state.cartarr.includes(ele.id);
         });
+        arr = arr.map((ele) => {
+          return { ...ele, qyt: 1 };
+        });
         console.log(arr);
         state.fetchcartarr = arr;
       } catch (error) {
@@ -56,6 +62,30 @@ let cartslice = createSlice({
       let data = localStorage.setItem("cartarr", JSON.stringify(state.cartarr));
       toast.success("Cart clear successfully");
     },
+    increment: (state, action) => {
+      let arr = state.fetchcartarr.map((ele) => {
+        if (ele.category == "deal") {
+          toast.error("Increment on deal stoped");
+          return { ...ele, qyt: 1 };
+        }
+        if (ele.id === action.payload && ele.qyt > 0) {
+          return { ...ele, qyt: ele.qyt + 1 };
+        }
+      });
+      state.fetchcartarr = arr;
+    },
+    decrement: (state, action) => {
+      let arr = state.fetchcartarr.map((ele) => {
+        if (ele.id === action.payload) {
+          if (ele.qyt === 1) {
+            return { ...ele, qyt: 1 };
+          } else {
+            return { ...ele, qyt: ele.qyt - 1 };
+          }
+        }
+      });
+      state.fetchcartarr = arr;
+    },
   },
 });
 
@@ -67,4 +97,6 @@ export let {
   DeleteCartItem,
   FetchCartLocalStroage,
   Clearcart,
+  increment,
+  decrement,
 } = cartslice.actions;

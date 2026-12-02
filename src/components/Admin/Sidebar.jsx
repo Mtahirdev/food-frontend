@@ -25,7 +25,7 @@ const LINKS = [
   { label: "Staff", to: "/admin/staff", icon: FiUsers },
   { label: "Sales", to: "/admin/sales", icon: FiTrendingUp },
   { label: "Orders", to: "/admin/orders", icon: FiShoppingBag },
-  { label: "Login", to: "/login", icon: FiUser },
+  { label: "Login", to: "/admin/login", icon: FiUser },
 ];
 
 /**
