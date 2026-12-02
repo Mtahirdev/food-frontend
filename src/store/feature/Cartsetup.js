@@ -1,97 +1,96 @@
-import { createSlice, current } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
 import products from "../../app/products.js";
 import toast from "react-hot-toast";
 
-let cartslice = createSlice({
-  initialState: { cartarr: [], fetchcartarr: [] },
+const MAX_QTY = 20;
+
+const saveCart = (cartarr) => {
+  try {
+    localStorage.setItem("cartarr", JSON.stringify(cartarr));
+  } catch (e) {
+    console.error("Could not save cart", e);
+  }
+};
+
+// Build the cart list from ids, keeping existing quantities
+const buildCart = (ids, oldList = []) =>
+  products
+    .filter((p) => ids.includes(p.id))
+    .map((p) => {
+      const existing = oldList.find((x) => x.id === p.id);
+      return { ...p, qyt: existing ? existing.qyt : 1 };
+    });
+
+const cartslice = createSlice({
   name: "cartsetup",
+  initialState: { cartarr: [], fetchcartarr: [] },
   reducers: {
     setCartItem: (state, action) => {
-      let id = action.payload;
+      const id = action.payload;
       if (state.cartarr.includes(id)) {
-        console.log("ke masla wa");
         toast.error("Already in cart");
       } else {
         state.cartarr.push(id);
-        let data = localStorage.setItem(
-          "cartarr",
-          JSON.stringify(state.cartarr),
-        );
-        toast.success("Add to cart successfully");
+        saveCart(state.cartarr);
+        toast.success("Added to cart successfully");
       }
     },
-    FetchCartItem: (state, action) => {
-      let arr = products.filter((ele, index) => {
-        return state.cartarr.includes(ele.id);
-      });
-      arr = arr.map((ele) => {
-        return { ...ele, qyt: 1 };
-      });
-      console.log(arr);
-      state.fetchcartarr = arr;
-    },
-    DeleteCartItem: (state, action) => {
-      let arr = state.cartarr.filter((ele, index) => {
-        return ele !== action.payload;
-      });
-      console.log(arr);
 
-      state.cartarr = arr;
-      let data = localStorage.setItem("cartarr", JSON.stringify(state.cartarr));
-      toast.success("Delete from cart successfully");
+    FetchCartItem: (state) => {
+      state.fetchcartarr = buildCart(state.cartarr, state.fetchcartarr);
     },
-    FetchCartLocalStroage: (state, action) => {
+
+    DeleteCartItem: (state, action) => {
+      state.cartarr = state.cartarr.filter((id) => id !== action.payload);
+      state.fetchcartarr = state.fetchcartarr.filter(
+        (item) => item.id !== action.payload,
+      );
+      saveCart(state.cartarr);
+      toast.success("Deleted from cart successfully");
+    },
+
+    FetchCartLocalStroage: (state) => {
       try {
-        let data = JSON.parse(localStorage.getItem("cartarr"));
+        const data = JSON.parse(localStorage.getItem("cartarr")) || [];
         state.cartarr = data;
-        let arr = products.filter((ele, index) => {
-          return state.cartarr.includes(ele.id);
-        });
-        arr = arr.map((ele) => {
-          return { ...ele, qyt: 1 };
-        });
-        console.log(arr);
-        state.fetchcartarr = arr;
+        state.fetchcartarr = buildCart(data);
       } catch (error) {
-        state.fetchcartarr = [];
         state.cartarr = [];
+        state.fetchcartarr = [];
       }
     },
-    Clearcart: (state, action) => {
+
+    Clearcart: (state) => {
       state.cartarr = [];
-      let data = localStorage.setItem("cartarr", JSON.stringify(state.cartarr));
-      toast.success("Cart clear successfully");
+      state.fetchcartarr = [];
+      saveCart([]);
+      toast.success("Cart cleared successfully");
     },
+
     increment: (state, action) => {
-      let arr = state.fetchcartarr.map((ele) => {
-        if (ele.category == "deal") {
-          toast.error("Increment on deal stoped");
-          return { ...ele, qyt: 1 };
+      state.fetchcartarr = state.fetchcartarr.map((ele) => {
+        if (ele.id !== action.payload) return ele;
+        if (ele.category === "deal") {
+          toast.error("Quantity can't be increased on deals");
+          return ele;
         }
-        if (ele.id === action.payload && ele.qyt > 0) {
-          return { ...ele, qyt: ele.qyt + 1 };
-        }
+        return { ...ele, qyt: Math.min(MAX_QTY, ele.qyt + 1) };
       });
-      state.fetchcartarr = arr;
     },
+
     decrement: (state, action) => {
-      let arr = state.fetchcartarr.map((ele) => {
-        if (ele.id === action.payload) {
-          if (ele.qyt === 1) {
-            return { ...ele, qyt: 1 };
-          } else {
-            return { ...ele, qyt: ele.qyt - 1 };
-          }
-        }
-      });
-      state.fetchcartarr = arr;
+      state.fetchcartarr = state.fetchcartarr.map((ele) =>
+        ele.id === action.payload && ele.qyt > 1
+          ? { ...ele, qyt: ele.qyt - 1 }
+          : ele,
+      );
     },
   },
 });
 
 export default cartslice.reducer;
 
-export let {
+export const {
   setCartItem,
   FetchCartItem,
   DeleteCartItem,
